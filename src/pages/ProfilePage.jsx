@@ -219,7 +219,11 @@ export function ProfilePage() {
     .slice(0, 2)
     .toUpperCase();
 
-  const photoUrl = student?.profilePhoto ? `/api/students/photo/${student.profilePhoto}` : null;
+  const photoUrl = student?.profilePhoto
+    ? student.profilePhoto.startsWith('data:')
+      ? student.profilePhoto
+      : `/api/students/photo/${student.profilePhoto}`
+    : null;
   const completion = student?.profileCompletion ?? 0;
 
   return (

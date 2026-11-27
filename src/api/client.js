@@ -1,4 +1,4 @@
-import axios from 'axios';
+import { dispatchStaticRequest } from './staticStore';
 
 let inMemoryToken = null;
 
@@ -10,30 +10,18 @@ export function getApiToken() {
   return inMemoryToken;
 }
 
-export const api = axios.create({
-  baseURL: '/api',
-  withCredentials: true,
-  headers: {
-    'X-Requested-With': 'XMLHttpRequest',
-  },
-});
-
-api.interceptors.request.use((config) => {
-  if (inMemoryToken) {
-    config.headers.Authorization = `Bearer ${inMemoryToken}`;
-  }
-  return config;
-});
+export const api = {
+  get: (url, config) => dispatchStaticRequest('GET', url, undefined, config),
+  post: (url, data, config) => dispatchStaticRequest('POST', url, data, config),
+  put: (url, data, config) => dispatchStaticRequest('PUT', url, data, config),
+  patch: (url, data, config) => dispatchStaticRequest('PATCH', url, data, config),
+  delete: (url, config) => dispatchStaticRequest('DELETE', url, undefined, config),
+};
 
 export function getApiError(error, fallback = 'Something went wrong. Please try again.') {
-  if (axios.isAxiosError(error)) {
-    const serverMsg = error.response?.data?.error;
-    if (typeof serverMsg === 'string' && serverMsg.trim()) {
-      return serverMsg;
-    }
-    if (error.message === 'Network Error') {
-      return 'Network connection error. Please check your connection and try again.';
-    }
+  const serverMsg = error?.response?.data?.error;
+  if (typeof serverMsg === 'string' && serverMsg.trim()) {
+    return serverMsg;
   }
   if (error instanceof Error && error.message) {
     return error.message;
