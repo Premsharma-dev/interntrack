@@ -107,3 +107,13 @@ This README includes the required information for the FSD Project Submission:
 
 **Project:** InternTrack – Internship Tracking System  
 **Project Type:** Full Stack Development Project
+Project Details
+
+Project Name: InternTrack – Internship Tracking System
+Project Type: Full Stack Development Project
+Section: CSE 22
+
+Team Members
+
+Prem Sharma — 2400320100838
+Mukul Kumar — 2400320100717
